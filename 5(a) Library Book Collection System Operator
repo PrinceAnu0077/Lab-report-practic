@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+class BookCollection {
+private:
+    int bookIDs[10];
+
+public:
+    BookCollection() {
+        for (int i = 0; i < 10; i++) {
+            bookIDs[i] = 0;
+        }
+    }
+
+    int& operator[](int index) {
+        if (index < 0 || index >= 10) {
+            cout << "Invalid index! Showing index 0 instead." << endl;
+            return bookIDs[0];
+        }
+        return bookIDs[index];
+    }
+};
+
+int main() {
+    BookCollection lib;
+
+    lib[0] = 101;
+    lib[2] = 205;
+    lib[5] = 309;
+
+    cout << "Book 0: " << lib[0] << endl;
+    cout << "Book 2: " << lib[2] << endl;
+    cout << "Book 5: " << lib[5] << endl;
+
+    // Out of range test
+    cout << "Book 15: " << lib[15] << endl;
+
+    return 0;
+}
