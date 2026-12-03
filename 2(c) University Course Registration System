@@ -1,0 +1,52 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Department {
+public:
+   
+    virtual void registerRules() {
+        cout << "General university registration." << endl;
+    }
+
+   
+    void registerCourse(int code) {
+        cout << "Registered course by code: " << code << endl;
+    }
+
+    void registerCourse(string name) {
+        cout << "Registered course by name: " << name << endl;
+    }
+};
+
+class CSE : public Department {
+public:
+    void registerRules() override {
+        cout << "CSE Dept: Must complete C++ lab." << endl;
+    }
+};
+
+class BBA : public Department {
+public:
+    void registerRules() override {
+        cout << "BBA Dept: Must take advisor permission." << endl;
+    }
+};
+
+int main() {
+    CSE cseObj;
+    BBA bbaObj;
+
+    cseObj.registerCourse(101);
+    cseObj.registerCourse("OOP in C++");
+
+    Department* ptr;
+
+    ptr = &cseObj;
+    ptr->registerRules();
+
+    ptr = &bbaObj;
+    ptr->registerRules();
+
+    return 0;
+}
