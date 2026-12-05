@@ -1,0 +1,27 @@
+#include <iostream>
+#include <string>
+#include <cmath>
+using namespace std;
+
+class Product {
+private:
+    string productName;
+    double price;
+
+public:
+    Product(string name, double p) : productName(name), price(p) {}
+
+    double operator-(const Product& other) const {
+        return abs(this->price - other.price);
+    }
+};
+
+int main() {
+    Product p1("Laptop", 850.00);
+    Product p2("Tablet", 499.50);
+
+    double diff = p1 - p2;
+    cout << "Price difference between products: $" << diff << endl;
+
+    return 0;
+}
