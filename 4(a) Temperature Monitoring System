@@ -1,0 +1,37 @@
+#include <iostream>
+using namespace std;
+
+class Temperature  {
+
+private:
+
+    double value;
+
+public:
+
+    Temperature(double v = 0.0) : value(v) {}
+    Temperature operator-() const {
+        return Temperature(-value);
+
+    }
+
+    void display() const {
+           cout << value << " C" << endl;
+    }
+};
+
+int main() {
+    Temperature original(24.5);
+    Temperature inverted = -original;
+
+    cout << "Original Temperature: ";
+    original.display();
+
+    cout << "Modified Temperature: ";
+
+    inverted.display();
+
+
+
+    return 0;
+}
