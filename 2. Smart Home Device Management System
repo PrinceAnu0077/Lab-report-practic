@@ -1,0 +1,62 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Device {
+protected:
+    string deviceCode;
+
+public:
+    Device(string code = "DEV-0") {
+        deviceCode = code;
+    }
+
+    virtual void showDetails() {
+        cout << "Device Code: " << deviceCode << endl;
+    }
+};
+
+class SecurityDevice : virtual public Device {
+protected:
+    bool armed;
+
+public:
+    SecurityDevice(string code, bool a) : Device(code) {
+        armed = a;
+    }
+};
+
+class EnvironmentalDevice : virtual public Device {
+protected:
+    double temp;
+
+public:
+    EnvironmentalDevice(string code, double t) : Device(code) {
+        temp = t;
+    }
+};
+
+class SmartHomeController : public SecurityDevice, public EnvironmentalDevice {
+private:
+    string controllerName;
+
+public:
+    SmartHomeController(string code, bool a, double t, string cname)
+        : Device(code), SecurityDevice(code, a), EnvironmentalDevice(code, t) {
+        controllerName = cname;
+    }
+
+    void showDetails() override {
+        cout << "Controller: " << controllerName
+             << " | Code: " << deviceCode
+             << " | Armed: " << (armed ? "Yes" : "No")
+             << " | Temp: " << temp << " C" << endl;
+    }
+};
+
+int main() {
+    SmartHomeController shc("SHC-10", true, 24.0, "Home Hub");
+    Device* dPtr = &shc;
+    dPtr->showDetails();
+    return 0;
+}
