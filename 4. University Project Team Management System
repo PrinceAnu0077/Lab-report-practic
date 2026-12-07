@@ -1,0 +1,69 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class UniversityMember {
+protected:
+    int id;
+    string name;
+
+public:
+    UniversityMember(int i = 0, string n = "Unknown") {
+        id = i;
+        name = n;
+        cout << "1. UniversityMember constructor called" << endl;
+    }
+
+    virtual void displayDetails() {
+        cout << "Member -> ID: " << id << ", Name: " << name << endl;
+    }
+};
+
+class ResearchStudent : virtual public UniversityMember {
+protected:
+    string researchArea;
+
+public:
+    ResearchStudent(int i, string n, string area) : UniversityMember(i, n) {
+        researchArea = area;
+        cout << "2. ResearchStudent constructor called" << endl;
+    }
+};
+
+class FacultySupervisor : virtual public UniversityMember {
+protected:
+    string designation;
+
+public:
+    FacultySupervisor(int i, string n, string desig) : UniversityMember(i, n) {
+        designation = desig;
+        cout << "3. FacultySupervisor constructor called" << endl;
+    }
+};
+
+class ProjectCoordinator : public ResearchStudent, public FacultySupervisor {
+private:
+    string projectTitle;
+
+public:
+    ProjectCoordinator(int i, string n, string area, string desig, string title)
+        : UniversityMember(i, n), ResearchStudent(i, n, area), FacultySupervisor(i, n, desig) {
+        projectTitle = title;
+        cout << "4. ProjectCoordinator constructor called" << endl;
+    }
+
+    void displayDetails() override {
+        cout << "Project Coordinator -> ID: " << id
+             << ", Name: " << name
+             << ", Area: " << researchArea
+             << ", Designation: " << designation
+             << ", Project: " << projectTitle << endl;
+    }
+};
+
+int main() {
+    ProjectCoordinator pc(301, "Nila", "Networks", "Assistant Professor", "Smart Campus");
+    UniversityMember* uPtr = &pc;
+    uPtr->displayDetails();
+    return 0;
+}
