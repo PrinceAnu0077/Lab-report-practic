@@ -1,0 +1,65 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+protected:
+    int id;
+    string name;
+
+public:
+    Person(int i = 0, string n = "Unknown") {
+        id = i;
+        name = n;
+    }
+
+    virtual void displayInfo() {
+        cout << "Person -> ID: " << id << ", Name: " << name << endl;
+    }
+};
+
+class Student : virtual public Person {
+protected:
+    string major;
+
+public:
+    Student(int i, string n, string m) : Person(i, n) {
+        major = m;
+    }
+};
+
+class Employee : virtual public Person {
+protected:
+    string dept;
+
+public:
+    Employee(int i, string n, string d) : Person(i, n) {
+        dept = d;
+    }
+};
+
+class ResearchAssistant : public Student, public Employee {
+private:
+    string lab;
+
+public:
+    ResearchAssistant(int i, string n, string m, string d, string l)
+        : Person(i, n), Student(i, n, m), Employee(i, n, d) {
+        lab = l;
+    }
+
+    void displayInfo() override {
+        cout << "Research Assistant -> ID: " << id
+             << ", Name: " << name
+             << ", Major: " << major
+             << ", Dept: " << dept
+             << ", Lab: " << lab << endl;
+    }
+};
+
+int main() {
+    ResearchAssistant ra(101, "Rafi", "CSE", "Engineering", "AI Lab");
+    Person* ptr = &ra;
+    ptr->displayInfo();
+    return 0;
+}
