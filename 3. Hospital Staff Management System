@@ -1,0 +1,65 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class HospitalMember {
+protected:
+    int id;
+    string name;
+
+public:
+    HospitalMember(int i = 0, string n = "Unknown") {
+        id = i;
+        name = n;
+    }
+
+    virtual void displayRole() {
+        cout << "Hospital Member -> ID: " << id << ", Name: " << name << endl;
+    }
+};
+
+class Doctor : virtual public HospitalMember {
+protected:
+    string specialty;
+
+public:
+    Doctor(int i, string n, string s) : HospitalMember(i, n) {
+        specialty = s;
+    }
+};
+
+class AdministrativeOfficer : virtual public HospitalMember {
+protected:
+    string wing;
+
+public:
+    AdministrativeOfficer(int i, string n, string w) : HospitalMember(i, n) {
+        wing = w;
+    }
+};
+
+class MedicalDirector : public Doctor, public AdministrativeOfficer {
+private:
+    int experience;
+
+public:
+    MedicalDirector(int i, string n, string s, string w, int exp)
+        : HospitalMember(i, n), Doctor(i, n, s), AdministrativeOfficer(i, n, w) {
+        experience = exp;
+    }
+
+    void displayRole() override {
+        cout << "Medical Director -> ID: " << id
+             << ", Name: " << name
+             << ", Specialty: " << specialty
+             << ", Wing: " << wing
+             << ", Experience: " << experience << " yrs" << endl;
+    }
+};
+
+int main() {
+    MedicalDirector md(201, "Dr. Karim", "Medicine", "Main Wing", 10);
+    HospitalMember* mPtr = &md;
+    mPtr->displayRole();
+    return 0;
+}
