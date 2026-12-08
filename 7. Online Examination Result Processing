@@ -1,0 +1,35 @@
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+class ExamResult {
+private:
+    int marks;
+
+public:
+    ExamResult() {
+        marks = 0;
+    }
+
+    void setMarks(int m) {
+        if (m < 0 || m > 100) {
+            throw invalid_argument("Marks must be between 0 and 100.");
+        }
+        marks = m;
+        cout << "Marks updated to: " << marks << endl;
+    }
+};
+
+int main() {
+    ExamResult res;
+
+    try {
+        res.setMarks(92);
+        res.setMarks(105);
+    }
+    catch (const invalid_argument& e) {
+        cout << "Exception caught: " << e.what() << endl;
+    }
+
+    return 0;
+}
