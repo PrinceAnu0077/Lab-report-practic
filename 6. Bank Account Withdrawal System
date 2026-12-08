@@ -1,0 +1,57 @@
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+class BankAccount {
+private:
+    double balance;
+
+public:
+    BankAccount(double bal) {
+        balance = bal;
+    }
+
+    void withdraw(double amount) {
+        if (amount <= 0) {
+            throw invalid_argument("Withdrawal amount must be positive.");
+        }
+        if (amount > balance) {
+            throw runtime_error("Insufficient balance.");
+        }
+        balance -= amount;
+        cout << "Withdrawn: " << amount << " | New Balance: " << balance << endl;
+    }
+};
+
+int main() {
+    BankAccount acc(1000.0);
+
+    try {
+        acc.withdraw(400.0);
+        acc.withdraw(-50.0);
+    }
+    catch (const invalid_argument& e) {
+        cout << "Invalid Argument: " << e.what() << endl;
+    }
+    catch (const runtime_error& e) {
+        cout << "Runtime Error: " << e.what() << endl;
+    }
+    catch (...) {
+        cout << "Unknown error occurred." << endl;
+    }
+
+    try {
+        acc.withdraw(900.0);
+    }
+    catch (const invalid_argument& e) {
+        cout << "Invalid Argument: " << e.what() << endl;
+    }
+    catch (const runtime_error& e) {
+        cout << "Runtime Error: " << e.what() << endl;
+    }
+    catch (...) {
+        cout << "Unknown error occurred." << endl;
+    }
+
+    return 0;
+}
