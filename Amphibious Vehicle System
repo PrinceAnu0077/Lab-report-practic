@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+
+class LandVehicle {
+public:
+    void landInfo() const {
+        cout << "Land Vehicle: Travels on roads using wheels/tracks.\n";
+    }
+};
+
+class WaterVehicle {
+public:
+    void waterInfo() const {
+        cout << "Water Vehicle: Navigates on water using a hull and propeller/jet.\n";
+    }
+};
+
+class AmphibiousVehicle : public LandVehicle, public WaterVehicle {
+public:
+    void displayVehicleType() const {
+        cout << "Vehicle Type: Amphibious Vehicle (Land + Water).\n";
+    }
+};
+
+int main() {
+    AmphibiousVehicle av;
+    av.displayVehicleType();
+    av.landInfo();
+    av.waterInfo();
+
+    return 0;
+}
